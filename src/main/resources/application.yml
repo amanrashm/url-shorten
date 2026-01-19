@@ -2,3 +2,27 @@ spring:
   threads:
     virtual:
       enabled: true
+
+  application:
+    name: url-shortener
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+  health:
+    defaults:
+      enabled: true
+
+server:
+  port: 8080
+  shutdown: graceful
+
+logging:
+  level:
+    root: INFO
+    com.example.urlshortener: DEBUG
