@@ -23,10 +23,7 @@ public class UrlShortenerService {
     }
 
     public ShortenUrlResponse shortenUrl(String originalUrl) {
-
-        // Count EVERY shorten request (requirement-correct)
         domainMetricsService.recordDomainUsage(originalUrl);
-
         return repository.findShortCodeByOriginalUrl(originalUrl)
                 .map(this::buildResponse)
                 .orElseGet(() -> createAndStoreNewMapping(originalUrl));
